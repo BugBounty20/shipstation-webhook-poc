@@ -4,10 +4,10 @@ Upwork application for the ShipStation automation engine project.
 
 ## What this repo contains
 
-| File                       | Purpose                                                      |
-| -------------------------- | ------------------------------------------------------------ |
-| `shipstation_screening.py` | Standalone answer to the screening question — fully runnable |
-| `webhook/`                 | Full FastAPI application (production structure)              |
+| File                                                       | Purpose                                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------ |
+| `shipstation_screening.py`                                 | Standalone answer to the screening question — fully runnable |
+| `main.py` / `routers/` / `services/` / `models/` / `core/` | Full FastAPI application (production structure)              |
 
 ---
 
@@ -75,14 +75,14 @@ PATH B — weight OVER 16 oz threshold (live UPS Ground rate call)
 
 ## Full FastAPI application
 
-The `webhook/` directory contains a production-structured FastAPI application built
-alongside this POC, demonstrating how the screening function would sit inside a real
-service:
+The repo contains a production-structured FastAPI application built alongside this POC,
+demonstrating how the screening function would sit inside a real service:
 
-- `webhook/routes/order_notify.py` — FastAPI route with typed request/response models
-- `webhook/services/shipstation.py` — `ShipStationOrderRepository` (fetch & deserialise orders)
-- `webhook/services/rates.py` — `ShipStationRateService` (rate estimation)
-- `webhook/services/interfaces.py` — Abstract base classes (swappable implementations)
-- `webhook/models/` — Pydantic request and response models
-- `webhook/exceptions.py` — Domain exception hierarchy mapped to HTTP status codes
-- `webhook/core/` — Shared `AsyncClient` via FastAPI lifespan, typed DI dependencies
+- `main.py` — FastAPI application entrypoint
+- `routers/webhooks.py` — FastAPI route handling the ORDER_NOTIFY webhook
+- `services/shipstation.py` — `ShipStationOrderRepository` (fetch & deserialise orders)
+- `services/rates.py` — `ShipStationRateService` (rate estimation)
+- `services/interfaces.py` — Abstract base classes / service interfaces
+- `models/requests.py` and `models/responses.py` — Pydantic request and response models
+- `exceptions.py` — Domain exception hierarchy mapped to HTTP/JSON response codes
+- `core/` — Shared `AsyncClient` and dependency wiring used by the FastAPI app
